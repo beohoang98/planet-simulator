@@ -1,5 +1,5 @@
 import { defineConfig } from "vite";
 
 export default defineConfig({
-  base: process.env.GITHUB_PAGES ? "/simulator/" : "/",
+  base: process.env.GITHUB_PAGES ? "/planet-simulator/" : "/",
 });

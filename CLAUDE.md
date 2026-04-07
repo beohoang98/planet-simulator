@@ -41,7 +41,7 @@ src/
   style.css      # Widget bar + canvas styles
   assets/        # Static assets
 index.html       # HTML shell — widget bar + <canvas>
-vite.config.ts   # Vite config; sets base path to /simulator/ for GitHub Pages
+vite.config.ts   # Vite config; sets base path to /planet-simulator/ for GitHub Pages
 ```
 
 ### Things to know when editing
