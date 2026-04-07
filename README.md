@@ -31,6 +31,10 @@ npm run build    # Type-check + build to dist/
 npm run preview  # Preview production build
 ```
 
+## About
+
+This is a hobby side project built with the help of [Claude](https://claude.ai) (Anthropic's AI assistant).
+
 ## Project Layout
 
 ```

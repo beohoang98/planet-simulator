@@ -31,35 +31,24 @@ npm run preview  # Preview production build
 
 ```
 src/
-  main.ts        # Simulation: physics, camera, rendering, controls
+  types.ts       # PlanetConfig, Camera, Star, TrailPoint interfaces
+  config.ts      # Constants (G, DT, MAX_TRAIL), CONFIGS, STARS, CAM_INIT
+  canvas.ts      # Canvas element, ctx, resize()
+  camera.ts      # cam state, w2s / s2w transforms, resetCamera()
+  physics.ts     # initPhysics, stepPhysics, applyGravity, bods, trails
+  renderer.ts    # drawScene and all drawing helpers
+  main.ts        # Main loop, controls, zoom, pan — wires modules together
   style.css      # Widget bar + canvas styles
   assets/        # Static assets
 index.html       # HTML shell — widget bar + <canvas>
+vite.config.ts   # Vite config; sets base path to /simulator/ for GitHub Pages
 ```
-
-## main.ts layout
-
-Sections are delimited by `// ── name ──` banner comments, in order:
-
-1. **Types** — `PlanetConfig`, `Camera`, `Star`, `TrailPoint`
-2. **Colour helpers** — all colours are `hsl(H,S%,L%)` strings without inner spaces, so `setL()` / `hsla()` can manipulate them with plain string ops
-3. **Constants** — `G`, `DT`, `MAX_TRAIL`
-4. **Planet setup** — `CONFIGS` with initial velocities derived from `vRel = √(G·M/r)`
-5. **Canvas** — sized to fit its flex slot, re-sized on `resize`
-6. **Starfield** — 200 stars at normalised screen positions (don't parallax with the camera)
-7. **Camera** — `w2s` / `s2w` world↔screen transforms
-8. **Physics** — `initPhysics`, `applyGravity`, `resetSim`
-9. **Rendering** — `drawStars`, `drawTrail` (20-band alpha fade), `drawPlanet` (glow + shaded sphere), `drawLabel`, `updateStats`
-10. **Main loop** — `frame()` via `requestAnimationFrame`
-11. **Controls** — Start/Stop/Reset buttons
-12. **Zoom** — wheel, anchored on cursor world-point
-13. **Pan** — mousedown/move/up on window (so drags survive leaving the canvas)
 
 ### Things to know when editing
 
 - Colour strings must stay in the exact `hsl(H,S%,L%)` shape (no spaces) — `setL()` uses a regex anchored on `,L%)` at the end of the string.
-- `resetSim()` re-runs `initPhysics()` which creates a **new** engine and reassigns `engine` / `bods`. The old engine is abandoned to GC; don't try to reuse it.
-- The singularity guard `if (r2 < 16) return;` in `applyGravity` prevents infinite force if the planets ever overlap.
+- `resetSim()` re-runs `initPhysics()` (in `physics.ts`) which creates a **new** engine and reassigns `engine` / `bods`. The old engine is abandoned to GC; don't try to reuse it.
+- The singularity guard `if (r2 < 16) return;` in `applyGravity` (`physics.ts`) prevents infinite force if the planets ever overlap.
 - Trails are drawn in 20 alpha bands (not per-segment) to keep `ctx.stroke()` calls bounded regardless of `MAX_TRAIL`.
 
 ## Code Conventions
